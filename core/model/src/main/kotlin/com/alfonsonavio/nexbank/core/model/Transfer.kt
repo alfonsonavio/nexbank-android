@@ -14,7 +14,7 @@ class Transfer(
     val createdAt: Instant,
 ) {
     init {
-        require(!amount.isNegative && !amount.isZero) { "Transfer amount must be positive" }
+        require(amount.isPositive) { "Transfer amount must be positive" }
     }
 
     /** True once the bank has finished processing the transfer, either way. */
