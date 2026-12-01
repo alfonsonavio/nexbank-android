@@ -25,7 +25,7 @@ data class Transaction(
     val valueDate: LocalDate,
 ) {
     init {
-        require(!amount.isNegative && !amount.isZero) { "Transaction amount must be positive" }
+        require(amount.isPositive) { "Transaction amount must be positive" }
         require(balanceAfter == null || balanceAfter.currency == amount.currency) {
             "Balance after must use the same currency"
         }
