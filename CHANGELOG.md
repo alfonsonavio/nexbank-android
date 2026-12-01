@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   send a transfer, and transfer validation (operational account, currency, available funds,
   same account) before reaching the backend.
 - `Money.isPositive`.
+- `core:network` module with kotlinx.serialization: account DTOs and mapping to the domain,
+  tolerant of unknown fields and values (ADR 0004).
+- `AccountType.OTHER` for account types the app does not know yet.
 
 ### Changed
 - IDE configuration (`.idea/`) is no longer tracked.
