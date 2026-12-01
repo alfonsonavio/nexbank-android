@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Transfer` with a sealed `TransferStatus`, and `NewTransfer` with the contract's input limits.
 - `core:designsystem` module with the NexBank Material 3 theme: full light and dark brand
   colour schemes generated from the brand seed `#0B4F8A`.
+- `core:domain` module: offline-first `AccountRepository`, use case for the accounts that can
+  send a transfer, and transfer validation (operational account, currency, available funds,
+  same account) before reaching the backend.
+- `Money.isPositive`.
 
 ### Changed
 - IDE configuration (`.idea/`) is no longer tracked.
