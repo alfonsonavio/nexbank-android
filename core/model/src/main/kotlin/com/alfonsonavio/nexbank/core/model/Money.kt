@@ -16,6 +16,7 @@ data class Money private constructor(val amount: BigDecimal, val currency: Curre
     val isZero: Boolean get() = amount.signum() == 0
 
     val isNegative: Boolean get() = amount.signum() < 0
+    val isPositive: Boolean get() = amount.signum() > 0
 
     operator fun plus(other: Money): Money {
         requireSameCurrency(other)

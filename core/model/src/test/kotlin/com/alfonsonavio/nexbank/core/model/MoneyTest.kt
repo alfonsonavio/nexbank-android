@@ -70,4 +70,11 @@ class MoneyTest {
     fun `invalid currency code is rejected`() {
         Money.of("1", "EURO")
     }
+
+    @Test
+    fun `positive is strictly greater than zero`() {
+        assertTrue(Money.of("0.01", "EUR").isPositive)
+        assertFalse(Money.zero(eur).isPositive)
+        assertFalse(Money.of("-1", "EUR").isPositive)
+    }
 }

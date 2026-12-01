@@ -27,3 +27,4 @@ rootProject.name = "NexBank"
 include(":app")
 include(":core:model")
 include(":core:designsystem")
+include(":core:domain")
