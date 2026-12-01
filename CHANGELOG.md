@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   accounts from `GET /api/v1/accounts`, tested end to end with MockWebServer.
 - `NexBankError`: domain errors (network, session expired, not found, rejected, unexpected),
   translated from HTTP and Problem Details responses in `core:network` (ADR 0005).
+- Transaction DTO and mapping in `core:network`; `TransactionCategory.OTHER` for categories
+  the app does not know yet.
 
 ### Changed
 - IDE configuration (`.idea/`) is no longer tracked.

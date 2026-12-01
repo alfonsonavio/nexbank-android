@@ -21,8 +21,6 @@ internal fun AccountDto.toDomain(): Account = Account(
     createdAt = Instant.parse(createdAt),
 )
 
-internal fun MoneyDto.toDomain(): Money = Money.of(amount, currency)
-
 private fun String.toAccountType(): AccountType = when (this) {
     "CHECKING" -> AccountType.CHECKING
     "SAVINGS" -> AccountType.SAVINGS

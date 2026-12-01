@@ -9,4 +9,5 @@ enum class TransactionCategory {
     WITHDRAWAL,
     FEE,
     INTEREST,
+    OTHER,
 }
