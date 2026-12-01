@@ -5,5 +5,5 @@ import com.alfonsonavio.nexbank.core.network.api.AccountApi
 import com.alfonsonavio.nexbank.core.network.mapper.toDomain
 
 internal class RetrofitAccountNetworkDataSource(private val api: AccountApi) : AccountNetworkDataSource {
-    override suspend fun getAccounts(): List<Account> = api.getAccounts().map { it.toDomain() }
+    override suspend fun getAccounts(): List<Account> = apiCall { api.getAccounts().map { it.toDomain() } }
 }

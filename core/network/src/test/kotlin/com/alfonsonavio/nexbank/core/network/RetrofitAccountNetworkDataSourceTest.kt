@@ -2,6 +2,7 @@ package com.alfonsonavio.nexbank.core.network
 
 import com.alfonsonavio.nexbank.core.model.AccountStatus
 import com.alfonsonavio.nexbank.core.model.Money
+import com.alfonsonavio.nexbank.core.model.NexBankError
 import com.alfonsonavio.nexbank.core.network.api.AccountApi
 import kotlinx.coroutines.test.runTest
 import mockwebserver3.MockResponse
@@ -13,7 +14,6 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import retrofit2.HttpException
 
 class RetrofitAccountNetworkDataSourceTest {
     private val server = MockWebServer()
@@ -61,10 +61,10 @@ class RetrofitAccountNetworkDataSourceTest {
     }
 
     @Test
-    fun `server error is reported as an HttpException`() {
+    fun `server error is reported as an unexpected error`() {
         server.enqueue(MockResponse.Builder().code(500).build())
 
-        assertThrows(HttpException::class.java) {
+        assertThrows(NexBankError.Unexpected::class.java) {
             kotlinx.coroutines.test.runTest { dataSource.getAccounts() }
         }
     }
