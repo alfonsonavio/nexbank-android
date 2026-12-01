@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `AccountType.OTHER` for account types the app does not know yet.
 - Retrofit 3 and OkHttp 5 in `core:network`: `AccountNetworkDataSource` fetches the user's
   accounts from `GET /api/v1/accounts`, tested end to end with MockWebServer.
+- `NexBankError`: domain errors (network, session expired, not found, rejected, unexpected),
+  translated from HTTP and Problem Details responses in `core:network` (ADR 0005).
 
 ### Changed
 - IDE configuration (`.idea/`) is no longer tracked.
